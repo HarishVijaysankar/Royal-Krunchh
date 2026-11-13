@@ -11,17 +11,24 @@ const Footer = () => {
           {/* Brand Info */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <img
-                src="/royal-krunchh-logo.jpg"
-                alt="Royal Krunchh Logo"
-                className="w-14 h-14 rounded-2xl object-contain bg-white p-1 shadow-lg border-2 border-brand-accent shrink-0"
-              />
+              <div className="flex -space-x-2">
+                <img
+                  src="/royal-krunchh-logo.jpg"
+                  alt="Royal Krunchh Logo"
+                  className="w-13 h-13 rounded-2xl object-contain bg-white p-1 shadow-lg border-2 border-brand-accent shrink-0 z-10"
+                />
+                <img
+                  src="/images/mascot.png"
+                  alt="Krunchh Raja Ambassador"
+                  className="w-13 h-13 rounded-2xl object-cover bg-amber-50 p-0.5 shadow-lg border-2 border-yellow-400 shrink-0 z-20"
+                />
+              </div>
               <div className="flex flex-col">
                 <span className="font-extrabold text-2xl tracking-tight text-white leading-none">
                   ROYAL <span className="text-brand-accent">KRUNCHH</span>
                 </span>
                 <span className="text-[10px] text-amber-300 font-semibold tracking-wider uppercase mt-1">
-                  Quality You Can Trust
+                  Quality You Can Trust • Karur
                 </span>
               </div>
             </div>

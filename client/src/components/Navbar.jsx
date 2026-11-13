@@ -80,13 +80,18 @@ const Navbar = () => {
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
-            {/* Logo */}
+            {/* Logo with Mascot */}
             <Link to="/" className="flex items-center gap-3 group">
-              <img
-                src="/logo-icon.jpg"
-                alt="Royal Krunchh Logo"
-                className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-contain bg-white shadow-md border border-amber-200/80 p-0.5 group-hover:scale-105 transition-transform"
-              />
+              <div className="relative">
+                <img
+                  src="/images/mascot.png"
+                  alt="Royal Krunchh King Mascot"
+                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover bg-amber-50 shadow-md border-2 border-amber-300 p-0.5 group-hover:scale-105 transition-transform"
+                />
+                <span className="absolute -bottom-1 -right-1 bg-brand-primary text-white text-[9px] font-black px-1.5 py-0.2 rounded-full border border-white shadow-xs">
+                  AI
+                </span>
+              </div>
               <div className="flex flex-col">
                 <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-brand-dark leading-none">
                   ROYAL <span className="text-[#a81c24]">KRUNCHH</span>
@@ -175,7 +180,21 @@ const Navbar = () => {
               </Link>
             ))}
 
-            <div className="pt-4 border-t border-gray-100 flex flex-col gap-2">
+            {/* Mobile Mascot & CTAs */}
+            <div className="pt-3 border-t border-gray-100 flex items-center gap-3 p-3 bg-amber-50/70 rounded-2xl border border-amber-200">
+              <img
+                src="/images/mascot.png"
+                alt="Royal Krunchh Ambassador"
+                className="w-12 h-12 rounded-xl object-cover bg-white shadow-sm border border-amber-300"
+              />
+              <div className="text-left">
+                <span className="text-[10px] uppercase font-bold text-brand-primary tracking-wider">Meet Krunchh Raja</span>
+                <p className="text-xs font-extrabold text-brand-dark">Our AI Brand Ambassador</p>
+                <p className="text-[11px] text-gray-500">Guaranteed Crispy Quality • Karur</p>
+              </div>
+            </div>
+
+            <div className="pt-2 flex flex-col gap-2">
               <Link
                 to="/bulk-orders"
                 onClick={() => setMobileMenuOpen(false)}

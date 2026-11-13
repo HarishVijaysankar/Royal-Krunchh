@@ -54,13 +54,25 @@ const About = () => {
       {/* Header Banner */}
       <section className="bg-brand-dark text-white py-16 lg:py-20 border-b-4 border-brand-accent">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <img
-            src="/royal-krunchh-logo.jpg"
-            alt="Royal Krunchh Logo"
-            className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl object-contain bg-white p-2 shadow-2xl mx-auto border-2 border-amber-300"
-          />
+          <div className="flex items-center justify-center gap-4">
+            <img
+              src="/royal-krunchh-logo.jpg"
+              alt="Royal Krunchh Logo"
+              className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-contain bg-white p-2 shadow-2xl border-2 border-amber-300"
+            />
+            <div className="relative">
+              <img
+                src="/images/mascot.png"
+                alt="Krunchh Raja Mascot"
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-cover bg-amber-50 p-1 shadow-2xl border-2 border-amber-400"
+              />
+              <span className="absolute -bottom-2 -right-2 bg-brand-primary text-white text-[9px] font-black px-2 py-0.5 rounded-full border border-white">
+                Brand AI
+              </span>
+            </div>
+          </div>
           <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-900/80 border border-emerald-700 text-brand-accent font-bold text-xs uppercase tracking-wider">
-            About Royal Krunchh
+            About Royal Krunchh • Represented by Krunchh Raja 👑
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
             Crafting the Foundation of Crispy Perfection
@@ -194,8 +206,19 @@ const About = () => {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-elevated space-y-6">
-                <h3 className="text-xl font-bold text-brand-charcoal">Partner With Us Today</h3>
+              <div className="bg-white rounded-3xl p-8 border border-amber-200 shadow-elevated space-y-6 relative overflow-hidden">
+                <div className="flex items-center gap-4 pb-4 border-b border-gray-100">
+                  <img
+                    src="/images/mascot.png"
+                    alt="Krunchh Raja Ambassador"
+                    className="w-16 h-16 rounded-2xl object-cover bg-amber-50 p-1 border-2 border-amber-300 shadow-sm"
+                  />
+                  <div>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-brand-primary">AI Brand Ambassador</span>
+                    <h3 className="text-xl font-extrabold text-brand-charcoal">Partner With Us Today</h3>
+                    <p className="text-xs text-brand-muted">Approved by Krunchh Raja for 100% Quality</p>
+                  </div>
+                </div>
                 <p className="text-sm text-brand-muted">
                   Discover how consistent patti sheets can eliminate line tears, lower oil usage, and keep your customers returning.
                 </p>

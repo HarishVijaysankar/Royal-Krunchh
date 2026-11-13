@@ -1,20 +1,27 @@
 import React from 'react';
-import { MessageCircle } from 'lucide-react';
 import { openWhatsApp } from '../utils/whatsapp';
 
 const FloatingWhatsApp = () => {
   const handleClick = () => {
     openWhatsApp(
-      'Hello Royal Krunchh, I am interested in bulk samosa and roll sheets supply. Please share your wholesale product details.'
+      'Hello Royal Krunchh & Krunchh Raja, I am interested in bulk samosa and roll sheets supply. Please share your wholesale product catalog.'
     );
   };
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex items-center group">
-      {/* Tooltip on hover */}
-      <span className="hidden sm:inline-block mr-3 px-3 py-1.5 bg-brand-charcoal text-white text-xs font-semibold rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap">
-        Order on WhatsApp: 9843417540
-      </span>
+      {/* Tooltip on hover with Mascot */}
+      <div className="hidden sm:flex items-center gap-2 mr-3 px-3.5 py-2 bg-brand-dark/95 backdrop-blur-md text-white rounded-2xl shadow-2xl border border-amber-400/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap">
+        <img
+          src="/images/mascot.png"
+          alt="Krunchh Raja"
+          className="w-7 h-7 rounded-full object-cover border border-amber-300 bg-white"
+        />
+        <div className="text-left leading-tight">
+          <span className="block text-[10px] text-amber-300 font-extrabold uppercase">Krunchh Raja 👑</span>
+          <span className="block text-xs font-bold text-white">Order on WhatsApp: 9843417540</span>
+        </div>
+      </div>
 
       <button
         onClick={handleClick}
@@ -25,6 +32,11 @@ const FloatingWhatsApp = () => {
         <span className="absolute -top-1 -right-1 flex h-4 w-4">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
           <span className="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-white"></span>
+        </span>
+
+        {/* Mascot Mini Badge on Button */}
+        <span className="absolute -top-2 -left-2 w-6 h-6 rounded-full overflow-hidden border-2 border-white shadow-md bg-white">
+          <img src="/images/mascot.png" alt="Mascot" className="w-full h-full object-cover" />
         </span>
 
         {/* WhatsApp Icon SVG */}

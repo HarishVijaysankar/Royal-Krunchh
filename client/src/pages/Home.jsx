@@ -124,8 +124,21 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Right Card / Visual Banner with Samosa Image */}
-            <div className="lg:col-span-5">
+            {/* Right Card / Visual Banner with Samosa Image & AI Mascot */}
+            <div className="lg:col-span-5 relative">
+              {/* Floating Ambassador Badge */}
+              <div className="absolute -top-5 -right-3 sm:-right-5 z-20 flex items-center gap-2.5 bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-400 text-brand-dark px-3.5 py-2 rounded-2xl shadow-xl border-2 border-white ring-2 ring-amber-300 transform rotate-2 hover:rotate-0 transition-transform">
+                <img
+                  src="/images/mascot.png"
+                  alt="Krunchh Raja Mascot"
+                  className="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm"
+                />
+                <div className="text-left">
+                  <span className="block text-[10px] font-black uppercase tracking-wider text-amber-950">AI Brand Ambassador</span>
+                  <span className="block text-xs font-black text-brand-dark leading-tight">Krunchh Raja Approved 👑</span>
+                </div>
+              </div>
+
               <div className="relative bg-white rounded-3xl overflow-hidden shadow-elevated border border-amber-200/80 group">
                 {/* Hero Banner Image */}
                 <div className="relative h-64 sm:h-72 overflow-hidden bg-brand-cream">
@@ -300,6 +313,92 @@ const Home = () => {
               <p className="text-sm text-brand-muted leading-relaxed">
                 Personalized wholesale relationship managers, custom dimension cutting for bulk buyers, and reliable recurring supply schedules.
               </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Meet Krunchh Raja - AI Brand Ambassador Spotlight Section */}
+      <section className="py-16 bg-gradient-to-br from-amber-500 via-amber-600 to-amber-700 text-white relative overflow-hidden">
+        {/* Subtle decorative background circles */}
+        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-black/10 blur-2xl pointer-events-none"></div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="bg-white/10 backdrop-blur-md rounded-3xl p-8 sm:p-12 border border-white/25 shadow-2xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Mascot Portrait Frame */}
+              <div className="lg:col-span-5 flex justify-center">
+                <div className="relative group">
+                  <div className="absolute -inset-4 bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 rounded-3xl blur-lg opacity-70 group-hover:opacity-100 transition duration-500"></div>
+                  <div className="relative bg-white rounded-3xl p-3 sm:p-4 shadow-2xl border-4 border-amber-300">
+                    <img
+                      src="/images/mascot.png"
+                      alt="Krunchh Raja - Official AI Brand Ambassador"
+                      className="w-64 sm:w-80 h-auto rounded-2xl object-contain drop-shadow-md mx-auto transform group-hover:scale-102 transition-transform duration-300"
+                    />
+                    <div className="mt-3 text-center bg-brand-cream/80 py-2 px-3 rounded-xl border border-amber-200">
+                      <span className="block text-xs font-black uppercase tracking-wider text-amber-900">Official Brand Mascot</span>
+                      <h4 className="text-base font-extrabold text-brand-dark">Krunchh Raja 👑</h4>
+                      <p className="text-[11px] text-amber-800 font-semibold">Chief Quality & Crunch Officer</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Ambassador Message & Royal Promise */}
+              <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 border border-white/30 text-white font-extrabold text-xs uppercase tracking-wider shadow-sm">
+                  <Sparkles className="w-4 h-4 text-amber-200" />
+                  <span>Meet Our AI Brand Ambassador</span>
+                </div>
+
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white drop-shadow-sm">
+                  "Every Sheet Fit for Royalty — Crisp, Flaky & Pure!"
+                </h2>
+
+                <p className="text-base sm:text-lg text-amber-50 leading-relaxed">
+                  Say hello to <strong className="text-white">Krunchh Raja</strong> — the crowned face of Royal Krunchh! Inspired by Karur’s culinary heritage and powered by modern food science, Krunchh Raja guarantees that every samosa sheet and roll sheet leaving our facility meets royal standards of crunchiness, zero tearing, and ultra-low oil absorption.
+                </p>
+
+                {/* 3 Royal Guarantees */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                  <div className="bg-white/15 backdrop-blur-sm rounded-2xl p-3.5 border border-white/20 text-center sm:text-left">
+                    <span className="block text-xl mb-1">👑</span>
+                    <h5 className="font-extrabold text-sm text-white">Royal Crispiness</h5>
+                    <p className="text-xs text-amber-100 mt-0.5">Golden blistering that stays crunchy for hours.</p>
+                  </div>
+
+                  <div className="bg-white/15 backdrop-blur-sm rounded-2xl p-3.5 border border-white/20 text-center sm:text-left">
+                    <span className="block text-xl mb-1">✨</span>
+                    <h5 className="font-extrabold text-sm text-white">Zero Rip Peeling</h5>
+                    <p className="text-xs text-amber-100 mt-0.5">Easy non-stick sheet separation in rush hour.</p>
+                  </div>
+
+                  <div className="bg-white/15 backdrop-blur-sm rounded-2xl p-3.5 border border-white/20 text-center sm:text-left">
+                    <span className="block text-xl mb-1">🛡️</span>
+                    <h5 className="font-extrabold text-sm text-white">100% Certified</h5>
+                    <p className="text-xs text-amber-100 mt-0.5">FSSAI approved, hygienic touch-free production.</p>
+                  </div>
+                </div>
+
+                <div className="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                  <Link
+                    to="/bulk-orders"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white text-brand-dark hover:bg-amber-100 font-extrabold text-sm shadow-xl transition-all"
+                  >
+                    <span>Request Wholesale Quote</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+
+                  <button
+                    onClick={handleWhatsAppHero}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition-all"
+                  >
+                    <span>Chat with Krunchh Raja on WhatsApp</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
