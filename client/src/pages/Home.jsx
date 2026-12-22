@@ -21,6 +21,7 @@ import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 import { productService } from '../services/productService';
 import { openWhatsApp, buildProductInquiryMessage } from '../utils/whatsapp';
+import heroSamosa from '../assets/heroSamosa';
 
 const Home = () => {
   const [products, setProducts] = useState([]);
@@ -143,7 +144,7 @@ const Home = () => {
                 {/* Hero Banner Image */}
                 <div className="relative h-64 sm:h-72 overflow-hidden bg-brand-cream">
                   <img
-                    src="/images/hero-samosa-banner.jpg"
+                    src={heroSamosa}
                     alt="Royal Krunchh Golden Crispy Samosas and Fresh Sheets"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                   />
@@ -178,6 +179,9 @@ const Home = () => {
                     <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70">
                       <span className="block text-gray-500 font-medium">Samosa Sizes</span>
                       <span className="font-bold text-brand-dark">4 Standard Cuts</span>
+                      <Link to="/bulk-orders" className="mt-1 inline-block font-bold text-brand-emerald hover:underline">
+                        + Customize Size
+                      </Link>
                     </div>
                     <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70">
                       <span className="block text-gray-500 font-medium">Roll Sheets</span>
