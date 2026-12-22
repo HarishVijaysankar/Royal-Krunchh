@@ -135,7 +135,7 @@ const Home = () => {
                   className="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm"
                 />
                 <div className="text-left">
-                  <span className="block text-[10px] font-black uppercase tracking-wider text-amber-950">AI Brand Ambassador</span>
+                  <span className="block text-[10px] font-black uppercase tracking-wider text-amber-950">Brand Ambassador</span>
                   <span className="block text-xs font-black text-brand-dark leading-tight">Krunchh Raja Approved 👑</span>
                 </div>
               </div>
@@ -322,7 +322,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Meet Krunchh Raja - AI Brand Ambassador Spotlight Section */}
+      {/* Meet Krunchh Raja - Brand Ambassador Spotlight Section */}
       <section className="py-16 bg-gradient-to-br from-amber-500 via-amber-600 to-amber-700 text-white relative overflow-hidden">
         {/* Subtle decorative background circles */}
         <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
@@ -338,7 +338,7 @@ const Home = () => {
                   <div className="relative bg-white rounded-3xl p-3 sm:p-4 shadow-2xl border-4 border-amber-300">
                     <img
                       src="/images/mascot.png"
-                      alt="Krunchh Raja - Official AI Brand Ambassador"
+                      alt="Krunchh Raja - Official Brand Ambassador"
                       className="w-64 sm:w-80 h-auto rounded-2xl object-contain drop-shadow-md mx-auto transform group-hover:scale-102 transition-transform duration-300"
                     />
                     <div className="mt-3 text-center bg-brand-cream/80 py-2 px-3 rounded-xl border border-amber-200">
@@ -354,7 +354,7 @@ const Home = () => {
               <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 border border-white/30 text-white font-extrabold text-xs uppercase tracking-wider shadow-sm">
                   <Sparkles className="w-4 h-4 text-amber-200" />
-                  <span>Meet Our AI Brand Ambassador</span>
+                  <span>Meet Our Brand Ambassador</span>
                 </div>
 
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white drop-shadow-sm">

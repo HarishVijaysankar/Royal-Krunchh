@@ -66,9 +66,6 @@ const About = () => {
                 alt="Krunchh Raja Mascot"
                 className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-cover bg-amber-50 p-1 shadow-2xl border-2 border-amber-400"
               />
-              <span className="absolute -bottom-2 -right-2 bg-brand-primary text-white text-[9px] font-black px-2 py-0.5 rounded-full border border-white">
-                Brand AI
-              </span>
             </div>
           </div>
           <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-900/80 border border-emerald-700 text-brand-accent font-bold text-xs uppercase tracking-wider">
@@ -214,7 +211,7 @@ const About = () => {
                     className="w-16 h-16 rounded-2xl object-cover bg-amber-50 p-1 border-2 border-amber-300 shadow-sm"
                   />
                   <div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-brand-primary">AI Brand Ambassador</span>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-brand-primary">Brand Ambassador</span>
                     <h3 className="text-xl font-extrabold text-brand-charcoal">Partner With Us Today</h3>
                     <p className="text-xs text-brand-muted">Approved by Krunchh Raja for 100% Quality</p>
                   </div>

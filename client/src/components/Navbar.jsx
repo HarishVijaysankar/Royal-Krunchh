@@ -88,9 +88,6 @@ const Navbar = () => {
                   alt="Royal Krunchh King Mascot"
                   className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover bg-amber-50 shadow-md border-2 border-amber-300 p-0.5 group-hover:scale-105 transition-transform"
                 />
-                <span className="absolute -bottom-1 -right-1 bg-brand-primary text-white text-[9px] font-black px-1.5 py-0.2 rounded-full border border-white shadow-xs">
-                  AI
-                </span>
               </div>
               <div className="flex flex-col">
                 <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-brand-dark leading-none">
@@ -189,7 +186,7 @@ const Navbar = () => {
               />
               <div className="text-left">
                 <span className="text-[10px] uppercase font-bold text-brand-primary tracking-wider">Meet Krunchh Raja</span>
-                <p className="text-xs font-extrabold text-brand-dark">Our AI Brand Ambassador</p>
+                <p className="text-xs font-extrabold text-brand-dark">Our Brand Ambassador</p>
                 <p className="text-[11px] text-gray-500">Guaranteed Crispy Quality • Karur</p>
               </div>
             </div>
