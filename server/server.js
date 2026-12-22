@@ -9,10 +9,8 @@ const { apiLimiter } = require('./middleware/rateLimiter');
 // Load environment variables
 dotenv.config();
 
-// Connect to MongoDB
-connectDB();
-
 const app = express();
+app.set('trust proxy', 1); // Render/Netlify-style reverse proxies (rate limiting)
 
 // Security HTTP headers
 app.use(helmet());
@@ -38,13 +36,13 @@ app.use(
       const isAllowed =
         allowedOrigins.indexOf(origin) !== -1 ||
         process.env.NODE_ENV === 'development' ||
-        /\.netlify\.app$/.test(origin); // Automatically accept Netlify production and preview deployments
+        /^https:\/\/(deploy-preview-\d+--)?royalkrunchh\.netlify\.app$/.test(origin); // This site + its deploy previews only
 
       if (isAllowed) {
         callback(null, true);
       } else {
         console.warn(`[CORS] Request blocked from origin: ${origin}`);
-        callback(new Error(`Blocked by CORS policy for origin: ${origin}`));
+        const corsError = new Error('Origin not allowed by CORS'); corsError.statusCode = 403; callback(corsError);
       }
     },
     credentials: true,
@@ -93,7 +91,9 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 5000;
 const HOST = '0.0.0.0';
 
-const server = app.listen(PORT, HOST, () => {
+if (require.main === module) {
+  connectDB();
+  app.listen(PORT, HOST, () => {
   console.log(`===============================================`);
   console.log(`Royal Krunchh Backend API Server`);
   console.log(`Host: ${HOST}`);
@@ -101,7 +101,10 @@ const server = app.listen(PORT, HOST, () => {
   console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
   console.log(`Client URL: ${process.env.CLIENT_URL || 'http://localhost:5173'}`);
   console.log(`===============================================`);
-});
+  });
+}
+
+module.exports = app;
 
 // Handle unhandled promise rejections
 process.on('unhandledRejection', (err) => {

@@ -5,11 +5,18 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
 
   body {
     @apply bg-brand-cream text-brand-charcoal;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  img, video {
+    max-width: 100%;
   }
 }
 

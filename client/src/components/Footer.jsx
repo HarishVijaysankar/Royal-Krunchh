@@ -5,26 +5,26 @@ import { openWhatsApp } from '../utils/whatsapp';
 
 const Footer = () => {
   return (
-    <footer className="bg-brand-dark text-white pt-16 pb-12 border-t-4 border-brand-accent">
+    <footer className="bg-brand-dark text-white pt-16 pb-28 sm:pb-12 border-t-4 border-brand-accent overflow-x-clip w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 pb-12 border-b border-amber-950/60">
           {/* Brand Info */}
-          <div className="space-y-4">
+          <div className="space-y-4 min-w-0">
             <div className="flex items-center gap-3">
               <div className="flex -space-x-2">
                 <img
                   src="/royal-krunchh-logo.jpg"
                   alt="Royal Krunchh Logo"
-                  className="w-13 h-13 rounded-2xl object-contain bg-white p-1 shadow-lg border-2 border-brand-accent shrink-0 z-10"
+                  className="w-12 h-12 sm:w-14 sm:h-14 max-w-full rounded-2xl object-contain bg-white p-1 shadow-lg border-2 border-brand-accent shrink-0 z-10"
                 />
                 <img
                   src="/images/mascot.png"
                   alt="Krunchh Raja Ambassador"
-                  className="w-13 h-13 rounded-2xl object-cover bg-amber-50 p-0.5 shadow-lg border-2 border-yellow-400 shrink-0 z-20"
+                  className="w-12 h-12 sm:w-14 sm:h-14 max-w-full rounded-2xl object-cover bg-amber-50 p-0.5 shadow-lg border-2 border-yellow-400 shrink-0 z-20"
                 />
               </div>
-              <div className="flex flex-col">
-                <span className="font-extrabold text-2xl tracking-tight text-white leading-none">
+              <div className="flex flex-col min-w-0">
+                <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-white leading-none break-words">
                   ROYAL <span className="text-brand-accent">KRUNCHH</span>
                 </span>
                 <span className="text-[10px] text-amber-300 font-semibold tracking-wider uppercase mt-1">

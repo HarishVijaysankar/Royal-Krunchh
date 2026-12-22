@@ -87,8 +87,11 @@ const Contact = () => {
         message: '',
       });
     } catch (err) {
-      console.error('Failed to submit contact message:', err);
-      setServerError(err.message || 'Unable to submit your message. Please try again.');
+      // WhatsApp must still work if the API/DB is unavailable.
+      console.error('Contact API unavailable; opening WhatsApp instead:', err);
+      openWhatsApp(buildContactMessage(formData));
+      setSuccess(true);
+      setServerError('WhatsApp has been opened with your message. Please press send there; it was not saved to the website database.');
     } finally {
       setLoading(false);
     }

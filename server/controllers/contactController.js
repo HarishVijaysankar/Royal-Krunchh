@@ -16,11 +16,11 @@ const submitContact = async (req, res, next) => {
     }
 
     const contact = await Contact.create({
-      name: name.trim(),
-      phone: phone.trim(),
-      email: email ? email.trim() : '',
+      name: String(name).trim(),
+      phone: String(phone).trim(),
+      email: email ? String(email).trim() : '',
       enquiryType: enquiryType || 'General Enquiry',
-      message: message.trim(),
+      message: String(message).trim(),
     });
 
     res.status(201).json({
@@ -38,19 +38,21 @@ const submitContact = async (req, res, next) => {
 // @access  Private (Admin)
 const getContacts = async (req, res, next) => {
   try {
-    const { status, limit = 50, page = 1 } = req.query;
+    const { status } = req.query;
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 50, 1), 200);
+    const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
     const filter = {};
 
     if (status && status !== 'all') {
       filter.status = status;
     }
 
-    const skip = (Number(page) - 1) * Number(limit);
+    const skip = (page - 1) * limit;
     const total = await Contact.countDocuments(filter);
     const contacts = await Contact.find(filter)
       .sort({ createdAt: -1 })
       .skip(skip)
-      .limit(Number(limit));
+      .limit(limit);
 
     res.json({
       success: true,

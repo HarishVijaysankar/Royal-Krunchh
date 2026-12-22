@@ -49,7 +49,15 @@ const adminOnly = (req, res, next) => {
   }
 };
 
+// Public lists are open, but ?all=true (admin view incl. inactive/unpublished)
+// must require a valid admin token.
+const requireAdminIfAll = (req, res, next) => {
+  if (req.query.all !== 'true') return next();
+  return protect(req, res, () => adminOnly(req, res, next));
+};
+
 module.exports = {
   protect,
   adminOnly,
+  requireAdminIfAll,
 };

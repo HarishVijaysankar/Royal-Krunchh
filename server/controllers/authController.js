@@ -2,6 +2,7 @@ const jwt = require('jsonwebtoken');
 const Admin = require('../models/Admin');
 
 const generateToken = (id) => {
+  if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET is not configured');
   return jwt.sign({ id }, process.env.JWT_SECRET, {
     expiresIn: '7d',
   });
@@ -14,7 +15,7 @@ const loginAdmin = async (req, res, next) => {
   try {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
       return res.status(400).json({
         success: false,
         message: 'Please provide both email and password',
@@ -22,7 +23,7 @@ const loginAdmin = async (req, res, next) => {
       });
     }
 
-    const admin = await Admin.findOne({ email: email.toLowerCase().trim() });
+    const admin = await Admin.findOne({ email: email.toLowerCase().trim() }).select('+password');
 
     if (!admin) {
       return res.status(401).json({

@@ -8,9 +8,9 @@ const {
   updateProduct,
   deleteProduct,
 } = require('../controllers/productController');
-const { protect, adminOnly } = require('../middleware/authMiddleware');
+const { protect, adminOnly, requireAdminIfAll } = require('../middleware/authMiddleware');
 
-router.get('/', getProducts);
+router.get('/', requireAdminIfAll, getProducts);
 router.get('/slug/:slug', getProductBySlug);
 router.get('/:id', getProductById);
 

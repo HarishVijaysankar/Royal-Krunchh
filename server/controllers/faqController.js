@@ -58,7 +58,9 @@ const createFAQ = async (req, res, next) => {
 // @access  Private (Admin)
 const updateFAQ = async (req, res, next) => {
   try {
-    const faq = await FAQ.findByIdAndUpdate(req.params.id, req.body, {
+    const allowed = ['question','answer','category','isActive','order'];
+    const updates = Object.fromEntries(Object.entries(req.body).filter(([k]) => allowed.includes(k)));
+    const faq = await FAQ.findByIdAndUpdate(req.params.id, updates, {
       new: true,
       runValidators: true,
     });

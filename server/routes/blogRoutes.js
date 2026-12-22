@@ -7,9 +7,9 @@ const {
   updateBlog,
   deleteBlog,
 } = require('../controllers/blogController');
-const { protect, adminOnly } = require('../middleware/authMiddleware');
+const { protect, adminOnly, requireAdminIfAll } = require('../middleware/authMiddleware');
 
-router.get('/', getBlogs);
+router.get('/', requireAdminIfAll, getBlogs);
 router.get('/:slug', getBlogBySlug);
 
 router.post('/', protect, adminOnly, createBlog);

@@ -54,12 +54,13 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // Default server error
-  res.status(error.statusCode || 500).json({
-    success: false,
-    message: error.message || 'Internal Server Error',
-    errors: [error.message || 'Internal Server Error'],
-  });
+  // Default server error (do not leak internals in production)
+  const status = error.statusCode || 500;
+  const message =
+    status < 500 || process.env.NODE_ENV !== 'production'
+      ? error.message || 'Internal Server Error'
+      : 'Internal Server Error';
+  res.status(status).json({ success: false, message, errors: [message] });
 };
 
 module.exports = errorHandler;

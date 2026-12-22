@@ -19,6 +19,7 @@ const adminSchema = new mongoose.Schema({
     type: String,
     required: [true, 'Password is required'],
     minlength: 6,
+    select: false, // never return the hash unless explicitly requested for login
   },
   role: {
     type: String,

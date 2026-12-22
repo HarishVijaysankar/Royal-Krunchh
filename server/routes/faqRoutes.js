@@ -6,9 +6,9 @@ const {
   updateFAQ,
   deleteFAQ,
 } = require('../controllers/faqController');
-const { protect, adminOnly } = require('../middleware/authMiddleware');
+const { protect, adminOnly, requireAdminIfAll } = require('../middleware/authMiddleware');
 
-router.get('/', getFAQs);
+router.get('/', requireAdminIfAll, getFAQs);
 router.post('/', protect, adminOnly, createFAQ);
 router.put('/:id', protect, adminOnly, updateFAQ);
 router.delete('/:id', protect, adminOnly, deleteFAQ);

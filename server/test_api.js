@@ -23,6 +23,9 @@ function request(options, data) {
 }
 
 async function runTests() {
+  if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) {
+    throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD env vars for the login test.');
+  }
   console.log('--- Starting API Integration Tests ---');
   let token = null;
 
@@ -47,7 +50,7 @@ async function runTests() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
     },
-    { email: 'admin@royalkrunchh.com', password: 'RoyalKrunchh@2025' }
+    { email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD }
   );
   console.log('Status:', loginRes.status, 'Message:', loginRes.body.message);
   if (loginRes.status !== 200 || !loginRes.body.data?.token) throw new Error('Login failed');

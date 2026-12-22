@@ -2,7 +2,12 @@ const mongoose = require('mongoose');
 
 const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(process.env.MONGO_URI, {
+    const mongoUri = process.env.MONGODB_URI || process.env.MONGO_URI;
+    if (!mongoUri) {
+      console.error('[MongoDB] MONGODB_URI is not set; API will run without a database.');
+      return null;
+    }
+    const conn = await mongoose.connect(mongoUri, {
       serverSelectionTimeoutMS: 5000,
     });
 
@@ -41,8 +46,10 @@ const connectDB = async () => {
 
     return conn;
   } catch (error) {
+    // Keep the process up so /api/health can report the database problem
+    // instead of the whole service crash-looping silently.
     console.error(`[MongoDB] Connection Failed: ${error.message}`);
-    process.exit(1);
+    return null;
   }
 };
 

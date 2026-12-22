@@ -45,6 +45,7 @@ const getBlogBySlug = async (req, res, next) => {
   try {
     const blog = await Blog.findOne({
       slug: req.params.slug.toLowerCase().trim(),
+      published: true,
     });
 
     if (!blog) {
@@ -129,18 +130,12 @@ const updateBlog = async (req, res, next) => {
       });
     }
 
-    if (req.body.title && req.body.title !== blog.title && !req.body.slug) {
-      req.body.slug = slugify(req.body.title);
-    } else if (req.body.slug) {
-      req.body.slug = slugify(req.body.slug);
-    }
+    const allowed = ['title','excerpt','content','featuredImage','category','author','published','readTime'];
+    const updates = Object.fromEntries(Object.entries(req.body).filter(([k]) => allowed.includes(k)));
+    if (updates.title && updates.title !== blog.title) updates.slug = slugify(updates.title);
+    if (updates.published === true && !blog.published) updates.publishedAt = new Date();
 
-    // Set publishedAt if transitioning to published
-    if (req.body.published === true && !blog.publishedAt) {
-      req.body.publishedAt = new Date();
-    }
-
-    blog = await Blog.findByIdAndUpdate(req.params.id, req.body, {
+    blog = await Blog.findByIdAndUpdate(req.params.id, updates, {
       new: true,
       runValidators: true,
     });

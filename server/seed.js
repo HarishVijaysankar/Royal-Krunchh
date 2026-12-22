@@ -290,8 +290,17 @@ Partnering with an FSSAI-certified manufacturer guarantees that the base ingredi
 
 async function seedDatabase() {
   try {
+    if (process.env.NODE_ENV === 'production' && process.env.SEED_CONFIRM !== 'yes') {
+      throw new Error('Refusing to seed production without SEED_CONFIRM=yes. Seeding replaces products, FAQs and blogs.');
+    }
+    // Validate before connecting/deleting anything.
+    const adminEmail = (process.env.ADMIN_EMAIL || 'admin@royalkrunchh.com').toLowerCase().trim();
+    const adminPassword = process.env.ADMIN_PASSWORD;
+    if (!adminPassword || adminPassword.length < 12) {
+      throw new Error('Set ADMIN_PASSWORD (at least 12 characters) in the environment before seeding. No default password is used.');
+    }
     const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/royal_krunchh';
-    console.log(`[Seed] Connecting to MongoDB: ${mongoUri}`);
+    console.log('[Seed] Connecting to MongoDB...');
     await mongoose.connect(mongoUri);
     console.log('[Seed] Connected to database successfully.');
 
@@ -315,9 +324,6 @@ async function seedDatabase() {
 
     // 4. Seed Admin
     console.log('[Seed] Seeding Admin Account...');
-    const adminEmail = (process.env.ADMIN_EMAIL || 'admin@royalkrunchh.com').toLowerCase().trim();
-    const adminPassword = process.env.ADMIN_PASSWORD || 'RoyalKrunchh@2025';
-
     await Admin.deleteMany({ email: adminEmail });
 
     const salt = await bcrypt.genSalt(10);

@@ -140,12 +140,12 @@ const BulkOrders = () => {
       openWhatsApp(whatsappMessage);
 
       // 4. Update UI with success response
-      setSuccessData(res.data);
+      setSuccessData({ ...res.data, savedToDatabase: true });
     } catch (err) {
-      console.error('Failed to submit bulk enquiry:', err);
-      setServerError(
-        err.message || 'Unable to submit enquiry. Please check your network and try again.'
-      );
+      // WhatsApp is the sales-desk path and must still work if the API/DB is down.
+      console.error('Bulk enquiry API unavailable; opening WhatsApp instead:', err);
+      openWhatsApp(buildBulkOrderMessage(formData));
+      setSuccessData({ ...formData, savedToDatabase: false });
     } finally {
       setLoading(false);
     }
@@ -262,10 +262,12 @@ const BulkOrders = () => {
                   <div className="mb-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-900 space-y-2 animate-fadeIn">
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
-                      <h4 className="font-bold text-base">Enquiry Saved & WhatsApp Opened!</h4>
+                      <h4 className="font-bold text-base">{successData.savedToDatabase ? 'Enquiry Saved & WhatsApp Opened!' : 'WhatsApp Opened!'}</h4>
                     </div>
                     <p className="text-xs sm:text-sm text-emerald-800">
-                      Your enquiry for <strong>{successData.businessName}</strong> has been registered in our database. Our sales specialist has also received the details on WhatsApp.
+                      {successData.savedToDatabase
+                        ? <>Your enquiry for <strong>{successData.businessName}</strong> has been registered in our database. Please also send the pre-filled WhatsApp message to reach our sales desk.</>
+                        : <>Please send the pre-filled WhatsApp message for <strong>{successData.businessName}</strong> to reach our sales desk. It was not saved to the website database.</>}
                     </p>
                     <button
                       onClick={() => {
@@ -469,7 +471,7 @@ const BulkOrders = () => {
                       )}
                     </button>
                     <p className="text-[11px] text-center text-gray-500 mt-2">
-                      Saves to our database and instantly launches WhatsApp to connect with our Karur sales desk.
+                      Launches WhatsApp to connect with our Karur sales desk and saves to our database when the live system is connected.
                     </p>
                   </div>
                 </form>
