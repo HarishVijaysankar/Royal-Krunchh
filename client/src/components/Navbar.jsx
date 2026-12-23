@@ -107,7 +107,7 @@ const Navbar = () => {
                   key={link.path}
                   to={link.path}
                   className={({ isActive }) =>
-                    `px-3 py-2 rounded-lg text-sm font-semibold transition-all ${
+                    `px-2.5 xl:px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-all ${
                       isActive
                         ? 'text-brand-primary bg-emerald-50/80 font-bold'
                         : 'text-brand-charcoal/80 hover:text-brand-primary hover:bg-gray-50'
@@ -132,7 +132,7 @@ const Navbar = () => {
 
               <Link
                 to="/bulk-orders"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-emerald text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all active:scale-95"
+                className="inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-emerald text-white text-xs sm:text-sm font-bold whitespace-nowrap shadow-md hover:shadow-lg transition-all active:scale-95"
               >
                 Request Wholesale Price
               </Link>
