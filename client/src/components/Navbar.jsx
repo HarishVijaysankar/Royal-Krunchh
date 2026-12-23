@@ -109,9 +109,9 @@ const Navbar = () => {
                   className={({ isActive }) =>
                     `px-2.5 xl:px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-all ${
                       isActive
-                        ? 'text-brand-primary bg-emerald-50/80 font-bold'
-                        : 'text-brand-charcoal/80 hover:text-brand-primary hover:bg-gray-50'
-                    } ${link.highlight ? 'text-brand-primary' : ''}`
+                        ? 'text-[#b45309] bg-amber-50 font-bold'
+                        : 'text-black hover:text-[#b45309] hover:bg-amber-50'
+                    }`
                   }
                 >
                   {link.name}
