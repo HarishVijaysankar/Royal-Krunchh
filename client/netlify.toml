@@ -4,6 +4,12 @@
   command = "npm run build"
 
 [[redirects]]
+  from   = "https://royalkrunchh.netlify.app/*"
+  to     = "https://royalkrunchh.in/:splat"
+  status = 301
+  force  = true
+
+[[redirects]]
   from   = "/*"
   to     = "/index.html"
   status = 200
