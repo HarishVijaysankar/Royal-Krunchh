@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ShieldCheck,
-  Phone,
   Mail,
   Award,
   CheckCircle,
@@ -111,7 +110,7 @@ const Home = () => {
                   href="tel:+919843417540"
                   className="inline-flex items-center gap-2 text-brand-emerald hover:text-brand-primary hover:underline"
                 >
-                  <Phone className="w-4 h-4 text-brand-accent" />
+                  <img src="/images/mascot.png" alt="Royal Krunchh logo" className="w-6 h-6 rounded-full object-cover border border-amber-300 shadow-sm" />
                   <span>Call Us: 9843417540</span>
                 </a>
                 <span className="text-gray-300 hidden sm:inline">|</span>
@@ -178,7 +177,7 @@ const Home = () => {
                     </div>
                     <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70">
                       <span className="block text-gray-500 font-medium">Samosa Sizes</span>
-                      <span className="font-bold text-brand-dark">4 Standard Cuts</span>
+                      <span className="font-bold text-brand-dark">2 Standard Cuts</span>
                       <Link to="/bulk-orders" className="mt-1 inline-block font-bold text-brand-emerald hover:underline">
                         + Customize Size
                       </Link>
