@@ -21,6 +21,7 @@ import ErrorMessage from '../components/ErrorMessage';
 import { productService } from '../services/productService';
 import { openWhatsApp, buildProductInquiryMessage } from '../utils/whatsapp';
 import heroSamosa from '../assets/heroSamosa';
+import royalKrunchhLogo from '../assets/royalKrunchhLogo';
 
 const Home = () => {
   const [products, setProducts] = useState([]);
@@ -110,7 +111,7 @@ const Home = () => {
                   href="tel:+919843417540"
                   className="inline-flex items-center gap-2 text-brand-emerald hover:text-brand-primary hover:underline"
                 >
-                  <img src="/images/mascot.png" alt="Royal Krunchh logo" className="w-6 h-6 rounded-full object-cover border border-amber-300 shadow-sm" />
+                  <img src={royalKrunchhLogo} alt="Royal Krunchh logo" className="w-11 h-10 rounded-lg object-contain bg-white border border-amber-300 shadow-sm shrink-0" />
                   <span>Call Us: 9843417540</span>
                 </a>
                 <span className="text-gray-300 hidden sm:inline">|</span>
