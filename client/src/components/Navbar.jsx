@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, MessageSquare, ShieldCheck, ChevronRight, Instagram, Facebook } from 'lucide-react';
 import { openWhatsApp } from '../utils/whatsapp';
+import royalKrunchhLogo from '../assets/royalKrunchhLogo';
 
 const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -84,9 +85,9 @@ const Navbar = () => {
             <Link to="/" className="flex items-center gap-3 group">
               <div className="relative">
                 <img
-                  src="/images/mascot.png"
-                  alt="Royal Krunchh King Mascot"
-                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover bg-amber-50 shadow-md border-2 border-amber-300 p-0.5 group-hover:scale-105 transition-transform"
+                  src={royalKrunchhLogo}
+                  alt="Royal Krunchh logo"
+                  className="w-16 h-14 sm:w-20 sm:h-16 rounded-2xl object-contain bg-white shadow-md border-2 border-amber-300 p-0.5 group-hover:scale-105 transition-transform shrink-0"
                 />
               </div>
               <div className="flex flex-col">

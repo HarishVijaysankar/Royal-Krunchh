@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, ShieldCheck, CheckCircle2, Instagram, Facebook, Truck } from 'lucide-react';
 import { openWhatsApp } from '../utils/whatsapp';
+import royalKrunchhLogo from '../assets/royalKrunchhLogo';
 
 const Footer = () => {
   return (
@@ -11,18 +12,11 @@ const Footer = () => {
           {/* Brand Info */}
           <div className="space-y-4 min-w-0">
             <div className="flex items-center gap-3">
-              <div className="flex -space-x-2">
-                <img
-                  src="/royal-krunchh-logo.jpg"
-                  alt="Royal Krunchh Logo"
-                  className="w-12 h-12 sm:w-14 sm:h-14 max-w-full rounded-2xl object-contain bg-white p-1 shadow-lg border-2 border-brand-accent shrink-0 z-10"
-                />
-                <img
-                  src="/images/mascot.png"
-                  alt="Krunchh Raja Ambassador"
-                  className="w-12 h-12 sm:w-14 sm:h-14 max-w-full rounded-2xl object-cover bg-amber-50 p-0.5 shadow-lg border-2 border-yellow-400 shrink-0 z-20"
-                />
-              </div>
+              <img
+                src={royalKrunchhLogo}
+                alt="Royal Krunchh logo"
+                className="w-20 h-16 sm:w-24 sm:h-20 max-w-full rounded-2xl object-contain bg-white p-1 shadow-lg border-2 border-brand-accent shrink-0"
+              />
               <div className="flex flex-col min-w-0">
                 <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-white leading-none break-words">
                   ROYAL <span className="text-brand-accent">KRUNCHH</span>
