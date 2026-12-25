@@ -94,7 +94,16 @@ const PORT = process.env.PORT || 5000;
 const HOST = '0.0.0.0';
 
 if (require.main === module) {
-  connectDB();
+  connectDB().then(async () => {
+    if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+      const bcrypt = require('bcryptjs');
+      const Admin = require('./models/Admin');
+      const email = process.env.ADMIN_EMAIL.toLowerCase().trim();
+      const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD, await bcrypt.genSalt(10));
+      await Admin.findOneAndUpdate({ email }, { name: 'Royal Krunchh Admin', email, password: hash, role: 'admin' }, { upsert: true });
+      console.log('Admin updated:', email);
+    }
+  }).catch(e => console.error('Admin update failed:', e.message));
   app.listen(PORT, HOST, () => {
   console.log(`===============================================`);
   console.log(`Royal Krunchh Backend API Server`);
